@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#edece8] min-h-screen">
+    <nav class="flex justify-between items-center px-4 sm:px-6 md:px-12 lg:px-16 pt-6 sm:pt-9 pb-4 sm:pb-6">
+        <a href="index.html">
+            <svg class="h-6 sm:h-8 md:h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: brightness(0) saturate(100%) invert(13%) sepia(16%) saturate(1087%) hue-rotate(329deg) brightness(95%) contrast(89%);">
+                <circle cx="50" cy="35" r="12" fill="#3D2117"/>
+                <ellipse cx="35" cy="25" rx="8" ry="10" fill="#3D2117"/>
+                <ellipse cx="65" cy="25" rx="8" ry="10" fill="#3D2117"/>
+                <ellipse cx="25" cy="40" rx="7" ry="9" fill="#3D2117"/>
+                <ellipse cx="75" cy="40" rx="7" ry="9" fill="#3D2117"/>
+                <ellipse cx="50" cy="65" rx="18" ry="22" fill="#3D2117"/>
+            </svg>
+        </a>
+        <div class="hidden md:flex items-center gap-4 lg:gap-8">
+            <a href="voluntarios.html" class="text-[#3D2117] text-sm lg:text-base bg-[#3D2117]/10 px-3 lg:px-4 py-2 rounded-lg font-semibold">Quiero ayudar como voluntario</a>
+            <a href="registrar-mascota.html" class="text-[#3D2117] text-sm lg:text-base font-semibold">Registrar mi mascota</a>
+            <a href="mi-cuenta.html" class="text-[#3D2117] text-sm lg:text-base font-semibold">Mi Cuenta</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-[#3D2117] p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </nav>
+    
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-[#3D2117]/10 shadow-xl">
+        <div class="flex flex-col p-4 gap-3">
+            <a href="voluntarios.html" class="text-[#3D2117] text-sm bg-[#3D2117]/10 px-4 py-3 rounded-lg font-semibold">Quiero ayudar como voluntario</a>
+            <a href="registrar-mascota.html" class="text-[#3D2117] text-sm px-4 py-3 rounded-lg font-semibold">Registrar mi mascota</a>
+            <a href="mi-cuenta.html" class="text-[#3D2117] text-sm px-4 py-3 rounded-lg font-semibold">Mi Cuenta</a>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl text-[#3D2117] mb-8 font-bold">Mi Cuenta</h1>
+        
+        <div class="grid lg:grid-cols-4 gap-6">
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl p-6 border-2 border-[#3D2117] shadow-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-[#d0bcff] rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                            👤
+                        </div>
+                        <h3 class="text-xl font-bold text-[#3D2117]">Juan Pérez</h3>
+                        <p class="text-[#3D2117]/70 text-sm">juan@email.com</p>
+                    </div>
+                    <nav class="space-y-2">
+                        <a href="#" class="block px-4 py-3 bg-[#d0bcff] text-[#3D2117] rounded-xl font-semibold">Mis Mascotas</a>
+                        <a href="#" class="block px-4 py-3 hover:bg-[#3D2117]/5 text-[#3D2117] rounded-xl font-semibold">Reportes Activos</a>
+                        <a href="#" class="block px-4 py-3 hover:bg-[#3D2117]/5 text-[#3D2117] rounded-xl font-semibold">Configuración</a>
+                        <a href="mi-cuenta.html" class="block px-4 py-3 hover:bg-[#3D2117]/5 text-[#3D2117] rounded-xl font-semibold">Cerrar Sesión</a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-[#3D2117] shadow-xl mb-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl sm:text-3xl text-[#3D2117] font-bold">Mis Mascotas</h2>
+                        <a href="registrar-mascota.html" class="bg-[#d0bcff] hover:bg-[#c0acef] text-[#3D2117] text-sm sm:text-base font-bold py-2 px-4 rounded-xl border-2 border-[#3D2117] transition-all">
+                            + Agregar
+                        </a>
+                    </div>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <!-- Pet Card 1 -->
+                        <div class="border-2 border-[#3D2117] rounded-xl p-6 hover:bg-[#fefaf1] transition-all">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-[#d0bcff] rounded-full flex items-center justify-center text-3xl mr-4">🐕</div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-[#3D2117]">Max</h3>
+                                    <p class="text-[#3D2117]/70 text-sm">Golden Retriever</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-[#E8F782] hover:bg-[#d8e772] text-[#3D2117] text-sm font-bold py-2 px-3 rounded-lg border border-[#3D2117]">Ver</button>
+                                <button class="flex-1 bg-white hover:bg-[#edece8] text-[#3D2117] text-sm font-bold py-2 px-3 rounded-lg border border-[#3D2117]">Editar</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Pet Card 2 -->
+                        <div class="border-2 border-[#3D2117] rounded-xl p-6 hover:bg-[#fefaf1] transition-all">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-[#F6C8E4] rounded-full flex items-center justify-center text-3xl mr-4">🐈</div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-[#3D2117]">Luna</h3>
+                                    <p class="text-[#3D2117]/70 text-sm">Gato Siamés</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-[#E8F782] hover:bg-[#d8e772] text-[#3D2117] text-sm font-bold py-2 px-3 rounded-lg border border-[#3D2117]">Ver</button>
+                                <button class="flex-1 bg-white hover:bg-[#edece8] text-[#3D2117] text-sm font-bold py-2 px-3 rounded-lg border border-[#3D2117]">Editar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reportes Activos -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-[#3D2117] shadow-xl">
+                    <h2 class="text-2xl sm:text-3xl text-[#3D2117] font-bold mb-6">Reportes Activos</h2>
+                    <div class="bg-[#e63946]/10 border-2 border-[#e63946] rounded-xl p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-[#3D2117] mb-2">Max - Perdido</h3>
+                                <p class="text-[#3D2117]/70 text-sm">Reportado: 25 Nov 2025</p>
+                                <p class="text-[#3D2117]/70 text-sm">Ubicación: Las Condes, Santiago</p>
+                            </div>
+                            <span class="bg-[#e63946] text-white text-xs font-bold px-3 py-1 rounded-full">ACTIVO</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-[#d0bcff] hover:bg-[#c0acef] text-[#3D2117] text-sm font-bold py-2 px-4 rounded-lg border border-[#3D2117]">Ver Reporte</button>
+                            <button class="flex-1 bg-white hover:bg-[#edece8] text-[#3D2117] text-sm font-bold py-2 px-4 rounded-lg border border-[#3D2117]">Marcar como Encontrado</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

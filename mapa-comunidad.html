@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de la Comunidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#C7F1FD] min-h-screen">
+    <nav class="flex justify-between items-center px-4 sm:px-6 md:px-12 lg:px-16 pt-6 sm:pt-9 pb-4 sm:pb-6">
+        <a href="index.html">
+            <svg class="h-6 sm:h-8 md:h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: brightness(0) saturate(100%) invert(13%) sepia(16%) saturate(1087%) hue-rotate(329deg) brightness(95%) contrast(89%);">
+                <circle cx="50" cy="35" r="12" fill="#3D2117"/>
+                <ellipse cx="35" cy="25" rx="8" ry="10" fill="#3D2117"/>
+                <ellipse cx="65" cy="25" rx="8" ry="10" fill="#3D2117"/>
+                <ellipse cx="25" cy="40" rx="7" ry="9" fill="#3D2117"/>
+                <ellipse cx="75" cy="40" rx="7" ry="9" fill="#3D2117"/>
+                <ellipse cx="50" cy="65" rx="18" ry="22" fill="#3D2117"/>
+            </svg>
+        </a>
+        <div class="hidden md:flex items-center gap-4 lg:gap-8">
+            <a href="voluntarios.html" class="text-[#3D2117] text-sm lg:text-base bg-[#3D2117]/10 px-3 lg:px-4 py-2 rounded-lg font-semibold">Quiero ayudar como voluntario</a>
+            <a href="registrar-mascota.html" class="text-[#3D2117] text-sm lg:text-base font-semibold">Registrar mi mascota</a>
+            <a href="mi-cuenta.html" class="text-[#3D2117] text-sm lg:text-base font-semibold">Mi Cuenta</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-[#3D2117] p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </nav>
+    
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-[#3D2117]/10 shadow-xl">
+        <div class="flex flex-col p-4 gap-3">
+            <a href="voluntarios.html" class="text-[#3D2117] text-sm bg-[#3D2117]/10 px-4 py-3 rounded-lg font-semibold">Quiero ayudar como voluntario</a>
+            <a href="registrar-mascota.html" class="text-[#3D2117] text-sm px-4 py-3 rounded-lg font-semibold">Registrar mi mascota</a>
+            <a href="mi-cuenta.html" class="text-[#3D2117] text-sm px-4 py-3 rounded-lg font-semibold">Mi Cuenta</a>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl text-[#3D2117] mb-4 text-center font-bold">Mapa de la Comunidad</h1>
+        <p class="text-lg text-[#3D2117]/70 mb-8 text-center">Mascotas perdidas y encontradas en Santiago</p>
+        
+        <!-- Filtros -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border-2 border-[#3D2117] shadow-xl mb-6">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <select class="flex-1 px-4 py-2 border-2 border-[#3D2117] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7F1FD]">
+                    <option>Todos los reportes</option>
+                    <option>Mascotas perdidas</option>
+                    <option>Mascotas encontradas</option>
+                </select>
+                <select class="flex-1 px-4 py-2 border-2 border-[#3D2117] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7F1FD]">
+                    <option>Todas las comunas</option>
+                    <option>Las Condes</option>
+                    <option>Providencia</option>
+                    <option>Santiago Centro</option>
+                    <option>Ñuñoa</option>
+                </select>
+                <select class="flex-1 px-4 py-2 border-2 border-[#3D2117] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7F1FD]">
+                    <option>Última semana</option>
+                    <option>Último mes</option>
+                    <option>Últimos 3 meses</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Mapa Interactivo -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-[#3D2117] shadow-xl mb-6">
+            <div class="w-full h-96 sm:h-[500px] bg-gradient-to-br from-[#C7F1FD] to-[#E8F782] rounded-xl flex items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20">
+                    <div class="absolute w-32 h-32 bg-[#d0bcff] rounded-full top-10 left-10"></div>
+                    <div class="absolute w-24 h-24 bg-[#F6C8E4] rounded-full bottom-20 right-20"></div>
+                    <div class="absolute w-20 h-20 bg-[#E8F782] rounded-full top-40 right-40"></div>
+                </div>
+                <div class="relative z-10 text-center p-8">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-[#3D2117]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <h3 class="text-2xl font-bold text-[#3D2117] mb-2">Mapa Interactivo de Santiago</h3>
+                    <p class="text-[#3D2117]/70 max-w-md">Aquí se mostraría un mapa interactivo con marcadores de mascotas perdidas y encontradas en diferentes ubicaciones de Santiago</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lista de Reportes -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-[#3D2117] shadow-xl">
+            <h2 class="text-2xl sm:text-3xl text-[#3D2117] mb-6 font-bold">Reportes Recientes</h2>
+            <div class="space-y-4">
+                <!-- Reporte 1 -->
+                <div class="border-2 border-[#e63946] bg-[#e63946]/5 rounded-xl p-4 flex items-start gap-4">
+                    <div class="w-16 h-16 bg-[#e63946] rounded-full flex-shrink-0 flex items-center justify-center text-3xl">🐕</div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between mb-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-[#3D2117]">Max - Perdido</h3>
+                                <p class="text-sm text-[#3D2117]/70">Golden Retriever • Las Condes</p>
+                            </div>
+                            <span class="bg-[#e63946] text-white text-xs font-bold px-3 py-1 rounded-full">PERDIDO</span>
+                        </div>
+                        <p class="text-sm text-[#3D2117]/70 mb-2">Hace 2 días</p>
+                        <button class="bg-[#d0bcff] hover:bg-[#c0acef] text-[#3D2117] text-sm font-bold py-2 px-4 rounded-lg border border-[#3D2117]">Ver Detalles</button>
+                    </div>
+                </div>
+                
+                <!-- Reporte 2 -->
+                <div class="border-2 border-[#d0bcff] bg-[#d0bcff]/5 rounded-xl p-4 flex items-start gap-4">
+                    <div class="w-16 h-16 bg-[#d0bcff] rounded-full flex-shrink-0 flex items-center justify-center text-3xl">🐈</div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between mb-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-[#3D2117]">Gato encontrado</h3>
+                                <p class="text-sm text-[#3D2117]/70">Gato blanco y negro • Providencia</p>
+                            </div>
+                            <span class="bg-[#d0bcff] text-[#3D2117] text-xs font-bold px-3 py-1 rounded-full">ENCONTRADO</span>
+                        </div>
+                        <p class="text-sm text-[#3D2117]/70 mb-2">Hace 1 día</p>
+                        <button class="bg-[#E8F782] hover:bg-[#d8e772] text-[#3D2117] text-sm font-bold py-2 px-4 rounded-lg border border-[#3D2117]">Ver Detalles</button>
+                    </div>
+                </div>
+                
+                <!-- Reporte 3 -->
+                <div class="border-2 border-[#e63946] bg-[#e63946]/5 rounded-xl p-4 flex items-start gap-4">
+                    <div class="w-16 h-16 bg-[#e63946] rounded-full flex-shrink-0 flex items-center justify-center text-3xl">🐕</div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between mb-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-[#3D2117]">Luna - Perdida</h3>
+                                <p class="text-sm text-[#3D2117]/70">Bulldog Francés • Ñuñoa</p>
+                            </div>
+                            <span class="bg-[#e63946] text-white text-xs font-bold px-3 py-1 rounded-full">PERDIDO</span>
+                        </div>
+                        <p class="text-sm text-[#3D2117]/70 mb-2">Hace 5 días</p>
+                        <button class="bg-[#d0bcff] hover:bg-[#c0acef] text-[#3D2117] text-sm font-bold py-2 px-4 rounded-lg border border-[#3D2117]">Ver Detalles</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

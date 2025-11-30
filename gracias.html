@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias! - Confirmación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#fefaf1] min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-2xl w-full text-center">
+        <!-- Success Icon -->
+        <div class="w-24 h-24 bg-[#d0bcff] rounded-full flex items-center justify-center mx-auto mb-8 border-4 border-[#3D2117]">
+            <svg class="w-12 h-12 text-[#3D2117]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl text-[#3D2117] mb-6 font-bold">
+            ¡Reporte enviado con éxito!
+        </h1>
+        
+        <p class="text-lg sm:text-xl text-[#3D2117]/80 mb-8">
+            Tu información ha sido publicada y la comunidad está ahora ayudando a buscar a <span id="pet-name" class="font-bold text-[#e63946]">tu mascota</span>
+        </p>
+        
+        <div class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border-2 border-[#3D2117] mb-8">
+            <h2 class="text-xl sm:text-2xl text-[#3D2117] mb-4 font-bold">¿Qué sigue ahora?</h2>
+            <ul class="text-left space-y-4 text-[#3D2117]">
+                <li class="flex items-start">
+                    <span class="text-2xl mr-3">📱</span>
+                    <span>Recibirás notificaciones si alguien reporta haber visto a tu mascota</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-2xl mr-3">🗺️</span>
+                    <span>Puedes ver el mapa de la comunidad para seguir los avistamientos</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-2xl mr-3">👥</span>
+                    <span>Nuestra comunidad de voluntarios está alerta para ayudarte</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="mapa-comunidad.html" class="bg-[#C7F1FD] hover:bg-[#b7e1ed] text-[#3D2117] text-base sm:text-lg font-bold py-3 px-8 rounded-xl border-2 border-[#3D2117] transition-all hover:scale-105">
+                Ver mapa de búsqueda
+            </a>
+            <a href="mi-cuenta-dashboard.html" class="bg-[#d0bcff] hover:bg-[#c0acef] text-[#3D2117] text-base sm:text-lg font-bold py-3 px-8 rounded-xl border-2 border-[#3D2117] transition-all hover:scale-105">
+                Ir a mi cuenta
+            </a>
+            <a href="index.html" class="bg-white hover:bg-[#fefaf1] text-[#3D2117] text-base sm:text-lg font-bold py-3 px-8 rounded-xl border-2 border-[#3D2117] transition-all hover:scale-105">
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const petName = urlParams.get('pet');
+        if (petName) {
+            document.getElementById('pet-name').textContent = petName;
+        }
+    </script>
+</body>
+</html>

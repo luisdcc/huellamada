@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encontré una Mascota - Formulario</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'TT Commons Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-[#edece8] min-h-screen">
+    <!-- Navigation -->
+    <nav class="flex justify-between items-center px-4 sm:px-6 md:px-12 lg:px-16 pt-6 sm:pt-9 pb-4 sm:pb-6">
+        <a href="index.html">
+            <svg class="h-6 sm:h-8 md:h-10 cursor-pointer" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: brightness(0) saturate(100%) invert(13%) sepia(16%) saturate(1087%) hue-rotate(329deg) brightness(95%) contrast(89%);">
+                <circle cx="50" cy="35" r="12" fill="#3D2117"/>
+                <ellipse cx="35" cy="25" rx="8" ry="10" fill="#3D2117"/>
+                <ellipse cx="65" cy="25" rx="8" ry="10" fill="#3D2117"/>
+                <ellipse cx="25" cy="40" rx="7" ry="9" fill="#3D2117"/>
+                <ellipse cx="75" cy="40" rx="7" ry="9" fill="#3D2117"/>
+                <ellipse cx="50" cy="65" rx="18" ry="22" fill="#3D2117"/>
+            </svg>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-4 lg:gap-8">
+            <a href="voluntarios.html" class="text-[#3D2117] text-sm lg:text-base bg-[#3D2117]/10 px-3 lg:px-4 py-2 rounded-lg text-center whitespace-nowrap cursor-pointer hover:bg-[#3D2117]/20 transition-colors font-semibold">
+                Quiero ayudar como voluntario
+            </a>
+            <a href="registrar-mascota.html" class="text-[#3D2117] text-sm lg:text-base hover:text-[#3D2117]/70 text-center whitespace-nowrap cursor-pointer font-semibold">
+                Registrar mi mascota
+            </a>
+            <a href="mi-cuenta.html" class="text-[#3D2117] text-sm lg:text-base hover:text-[#3D2117]/70 text-center whitespace-nowrap cursor-pointer font-semibold">
+                Mi Cuenta
+            </a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-[#3D2117] p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-[#3D2117]/10 shadow-xl">
+        <div class="flex flex-col p-4 gap-3">
+            <a href="voluntarios.html" class="text-[#3D2117] text-sm bg-[#3D2117]/10 px-4 py-3 rounded-lg text-center cursor-pointer hover:bg-[#3D2117]/20 transition-colors font-semibold">
+                Quiero ayudar como voluntario
+            </a>
+            <a href="registrar-mascota.html" class="text-[#3D2117] text-sm px-4 py-3 rounded-lg text-center cursor-pointer hover:bg-[#3D2117]/10 transition-colors font-semibold">
+                Registrar mi mascota
+            </a>
+            <a href="mi-cuenta.html" class="text-[#3D2117] text-sm px-4 py-3 rounded-lg text-center cursor-pointer hover:bg-[#3D2117]/10 transition-colors font-semibold">
+                Mi Cuenta
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl text-[#3D2117] mb-6 sm:mb-8 text-center font-bold">
+            Encontré una mascota perdida
+        </h1>
+        
+        <form id="found-pet-form" class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 md:p-10 border-2 border-[#3D2117]">
+            <!-- Upload Photos Section -->
+            <div class="mb-8">
+                <label class="block text-[#3D2117] text-lg sm:text-xl font-bold mb-4">
+                    Subir fotos de la mascota
+                </label>
+                <div class="border-2 border-dashed border-[#3D2117] rounded-xl p-8 text-center cursor-pointer hover:bg-[#fefaf1] transition-colors" id="upload-area">
+                    <svg class="w-12 h-12 mx-auto mb-4 text-[#3D2117]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <p class="text-[#3D2117] text-sm sm:text-base">
+                        Click para subir fotos o arrastra aquí
+                    </p>
+                    <input type="file" id="image-input" class="hidden" accept="image/*" multiple>
+                </div>
+                <div id="image-preview" class="grid grid-cols-3 gap-4 mt-4"></div>
+            </div>
+
+            <!-- Name -->
+            <div class="mb-6">
+                <label class="block text-[#3D2117] text-base sm:text-lg font-bold mb-2">
+                    Tu nombre
+                </label>
+                <input type="text" id="name" required class="w-full px-4 py-3 border-2 border-[#3D2117] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#d0bcff]" placeholder="Ingresa tu nombre">
+            </div>
+
+            <!-- Contact -->
+            <div class="mb-6">
+                <label class="block text-[#3D2117] text-base sm:text-lg font-bold mb-2">
+                    Información de contacto
+                </label>
+                <input type="text" id="contact" required class="w-full px-4 py-3 border-2 border-[#3D2117] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#d0bcff]" placeholder="Teléfono o email">
+            </div>
+
+            <!-- Location -->
+            <div class="mb-6">
+                <label class="block text-[#3D2117] text-base sm:text-lg font-bold mb-2">
+                    ¿Dónde encontraste a la mascota?
+                </label>
+                <input type="text" id="location" required class="w-full px-4 py-3 border-2 border-[#3D2117] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#d0bcff]" placeholder="Dirección o ubicación">
+            </div>
+
+            <!-- Interactive Map Placeholder -->
+            <div class="mb-6">
+                <label class="block text-[#3D2117] text-base sm:text-lg font-bold mb-4">
+                    Ubicación en el mapa
+                </label>
+                <div class="w-full h-64 sm:h-80 bg-[#C7F1FD] rounded-xl border-2 border-[#3D2117] flex items-center justify-center">
+                    <p class="text-[#3D2117] text-center px-4">
+                        Mapa interactivo de Santiago<br>
+                        <span class="text-sm">(Click para marcar ubicación)</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pet Status -->
+            <div class="mb-6">
+                <label class="block text-[#3D2117] text-base sm:text-lg font-bold mb-2">
+                    Estado de la mascota
+                </label>
+                <select id="pet-status" required class="w-full px-4 py-3 border-2 border-[#3D2117] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#d0bcff]">
+                    <option value="">Selecciona una opción</option>
+                    <option value="good">Buen estado</option>
+                    <option value="injured">Herida</option>
+                    <option value="sick">Enferma</option>
+                    <option value="scared">Asustada</option>
+                </select>
+            </div>
+
+            <!-- Extra Info -->
+            <div class="mb-8">
+                <label class="block text-[#3D2117] text-base sm:text-lg font-bold mb-2">
+                    Información adicional
+                </label>
+                <textarea id="extra-info" rows="4" class="w-full px-4 py-3 border-2 border-[#3D2117] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#d0bcff]" placeholder="Describe cualquier detalle importante sobre la mascota..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-[#d0bcff] hover:bg-[#c0acef] text-[#3D2117] text-lg sm:text-xl font-bold py-4 px-6 rounded-xl border-2 border-[#3D2117] shadow-xl transition-all hover:scale-105">
+                Enviar reporte
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Image upload
+        const uploadArea = document.getElementById('upload-area');
+        const imageInput = document.getElementById('image-input');
+        const imagePreview = document.getElementById('image-preview');
+        let selectedImages = [];
+
+        uploadArea.addEventListener('click', () => imageInput.click());
+
+        imageInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    selectedImages.push(e.target.result);
+                    renderImages();
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        function renderImages() {
+            imagePreview.innerHTML = '';
+            selectedImages.forEach((src, index) => {
+                const div = document.createElement('div');
+                div.className = 'relative';
+                div.innerHTML = `
+                    <img src="${src}" class="w-full h-32 object-cover rounded-lg border-2 border-[#3D2117]">
+                    <button type="button" onclick="removeImage(${index})" class="absolute -top-2 -right-2 bg-[#e63946] text-white rounded-full p-1 hover:bg-[#d62936]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                `;
+                imagePreview.appendChild(div);
+            });
+        }
+
+        function removeImage(index) {
+            selectedImages.splice(index, 1);
+            renderImages();
+        }
+
+        // Form submission
+        document.getElementById('found-pet-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('¡Reporte enviado exitosamente!');
+            window.location.href = 'gracias.html';
+        });
+    </script>
+</body>
+</html>
